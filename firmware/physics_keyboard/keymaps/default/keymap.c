@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include QMK_KEYBOARD_H
 #define LED_PIN GP25
+
 enum custom_keycodes {
     LVEC = SAFE_RANGE,
-    LARROW,
+    LEMPTYSET,
     LPERP,
     LPARA,
     LDOINT,
@@ -41,9 +42,18 @@ enum custom_keycodes {
     LSIGMA,
     LODOT,
     LOTIMES,
+    LSUBSETEQ,
+    LNSUBSETEQ,
+    LCUP,
+    LCAP,
+    LIN,
+    LNOTIN,
     LLAMBDA,
+    LEXISTS,
     LNU,
+    LIMPLIES,
     LTAU,
+    LIFF,
     LETA,
     LAPPROX,
     LNEQ,
@@ -80,311 +90,112 @@ layer_state_t layer_state_set_user(layer_state_t state) {
         gpio_write_pin_high(LED_PIN);
         break;
     }
-  return state;
+    return state;
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (!record->event.pressed) {
+        return true;
+    }
     switch (keycode) {
-        case LVEC:
-            if (record->event.pressed) {
-                SEND_STRING("\\vec{a}");
-            }
-            break;
-        case LARROW:
-            if (record->event.pressed) {
-                SEND_STRING("\\rightarrow");
-            }
-            break;
-        case LPERP:
-            if (record->event.pressed) {
-                SEND_STRING("\\perp");
-            }
-            break;
-        case LPARA:
-            if (record->event.pressed) {
-                SEND_STRING("\\parallel");
-            }
-            break;
-        case LDINT:
-            if (record->event.pressed) {
-                SEND_STRING("\\int_{a}^{b}");
-            }
-            break;
-        case LDOINT:
-            if (record->event.pressed) {
-                SEND_STRING("\\oint_{a}^{b}");
-            }
-            break;
-        case LLIM:
-            if (record->event.pressed) {
-                SEND_STRING("\\lim_{a \\to b}");
-            }
-            break;
-        case LDOT:
-            if (record->event.pressed) {
-                SEND_STRING("\\cdot");
-            }
-            break;
-        case LTHEREFORE:
-            if (record->event.pressed) {
-                SEND_STRING("\\therefore");
-            }
-            break;
-        case LPROPTO:
-            if (record->event.pressed) {
-                SEND_STRING("\\propto");
-            }
-            break;
-        case LRADICAL:
-            if (record->event.pressed) {
-                SEND_STRING("\\sqrt{}");
-            }
-            break;
-        case LSUM:
-            if (record->event.pressed) {
-                SEND_STRING("\\sum_{i=1}^{n}");
-            }
-            break;
-        case LPRODUCT:
-            if (record->event.pressed) {
-                SEND_STRING("\\prod_{i=1}^{n}");
-            }
-            break;
-        case LINT:
-            if (record->event.pressed) {
-                SEND_STRING("\\int");
-            }
-            break;
-        case LOINT:
-            if (record->event.pressed) {
-                SEND_STRING("\\oint");
-            }
-            break;
-        case LFRAC:
-            if (record->event.pressed) {
-                SEND_STRING("\\frac{a}{b}");
-            }
-            break;
-        case LPARTIAL:
-            if (record->event.pressed) {
-                SEND_STRING("\\partial");
-            }
-            break;
-        case LTIMES:
-            if (record->event.pressed) {
-                SEND_STRING("\\times");
-            }
-            break;
-        case LSINCE:
-            if (record->event.pressed) {
-                SEND_STRING("\\because");
-            }
-            break;
-        case LALPHA:
-            if (record->event.pressed) {
-                SEND_STRING("\\alpha");
-            }
-            break;
-        case LBETA:
-            if (record->event.pressed) {
-                SEND_STRING("\\beta");
-            }
-            break;
-        case LOMEGA:
-            if (record->event.pressed) {
-                SEND_STRING("\\Omega");
-            }
-            break;
-        case LEPSILON:
-            if (record->event.pressed) {
-                SEND_STRING("\\epsilon");
-            }
-            break;
-        case LENAUGHT:
-            if (record->event.pressed) {
-                SEND_STRING("\\epsilon_{0}");
-            }
-            break;
-        case LPHI:
-            if (record->event.pressed) {
-                SEND_STRING("\\phi");
-            }
-            break;
-        case LPHI_L:
-            if (record->event.pressed) {
-                SEND_STRING("\\Phi");
-            }
-            break;
-        case LNABLA:
-            if (record->event.pressed) {
-                SEND_STRING("\\nabla");
-            }
-            break;
-        case LPI:
-            if (record->event.pressed) {
-                SEND_STRING("\\pi");
-            }
-            break;
-        case LINFTY:
-            if (record->event.pressed) {
-                SEND_STRING("\\infty");
-            }
-            break;
-        case LOMEGA_L:
-            if (record->event.pressed) {
-                SEND_STRING("\\omega");
-            }
-            break;
-        case LTHETA:
-            if (record->event.pressed) {
-                SEND_STRING("\\theta");
-            }
-            break;
-        case LGAMMA:
-            if (record->event.pressed) {
-                SEND_STRING("\\gamma");
-            }
-            break;
-        case LMU:
-            if (record->event.pressed) {
-                SEND_STRING("\\mu");
-            }
-            break;
-        case LMUNAUGHT:
-            if (record->event.pressed) {
-                SEND_STRING("\\mu_{0}");
-            }
-            break;
-        case LRHO:
-            if (record->event.pressed) {
-                SEND_STRING("\\rho");
-            }
-            break;
-        case LSIGMA:
-            if (record->event.pressed) {
-                SEND_STRING("\\sigma");
-            }
-            break;
-        case LODOT:
-            if (record->event.pressed) {
-                SEND_STRING("\\odot");
-            }
-            break;
-        case LOTIMES:
-            if (record->event.pressed) {
-                SEND_STRING("\\otimes");
-            }
-            break;
-        case LLAMBDA:
-            if (record->event.pressed) {
-                SEND_STRING("\\lambda");
-            }
-            break;
-        case LNU:
-            if (record->event.pressed) {
-                SEND_STRING("\\nu");
-            }
-            break;
-        case LTAU:
-            if (record->event.pressed) {
-                SEND_STRING("\\tau");
-            }
-            break;
-        case LETA:
-            if (record->event.pressed) {
-                SEND_STRING("\\eta");
-            }
-            break;
-        case LAPPROX:
-            if (record->event.pressed) {
-                SEND_STRING("\\approx");
-            }
-            break;
-        case LNEQ:
-            if (record->event.pressed) {
-                SEND_STRING("\\neq");
-            }
-            break;
-        case LGEQ:
-            if (record->event.pressed) {
-                SEND_STRING("\\geq");
-            }
-            break;
-        case LLEQ:
-            if (record->event.pressed) {
-                SEND_STRING("\\leq");
-            }
-            break;
-        case LPM:
-            if (record->event.pressed) {
-                SEND_STRING("\\pm");
-            }
-            break;
-        case LMP:
-            if (record->event.pressed) {
-                SEND_STRING("\\mp");
-            }
-            break;
-        case LDELTA:
-            if (record->event.pressed) {
-                SEND_STRING("\\Delta");
-            }
-            break;
-        case LDELTA_L:
-            if (record->event.pressed) {
-                SEND_STRING("\\delta");
-            }
-            break;
-        case LIM:
-            if (record->event.pressed) {
-                SEND_STRING("lim");
-            }
-            break;
-        case ENAUGHT:
-            if (record->event.pressed) {
-                send_unicode_string("ε₀");
-            }
-            break;
-        case MUNAUGHT:
-            if (record->event.pressed) {
-                send_unicode_string("μ₀");
-            }
-            break;
+        case LVEC:       SEND_STRING("\\vec{a}");          return false;
+        case LEMPTYSET:  SEND_STRING("\\emptyset");        return false;
+        case LPERP:      SEND_STRING("\\perp");            return false;
+        case LPARA:      SEND_STRING("\\parallel");        return false;
+        case LDINT:      SEND_STRING("\\int_{y}^{x}");     return false;
+        case LDOINT:     SEND_STRING("\\oint_{y}^{x}");    return false;
+        case LLIM:       SEND_STRING("\\lim_{x \\to y}");  return false;
+        case LDOT:       SEND_STRING("\\cdot");            return false;
+        case LTHEREFORE: SEND_STRING("\\therefore");       return false;
+        case LPROPTO:    SEND_STRING("\\propto");          return false;
+        case LRADICAL:   SEND_STRING("\\sqrt{}");          return false;
+        case LSUM:       SEND_STRING("\\sum_{i=1}^{n}");   return false;
+        case LPRODUCT:   SEND_STRING("\\prod_{i=1}^{n}");  return false;
+        case LINT:       SEND_STRING("\\int");             return false;
+        case LOINT:      SEND_STRING("\\oint");            return false;
+        case LFRAC:      SEND_STRING("\\frac{x}{y}");      return false;
+        case LPARTIAL:   SEND_STRING("\\partial");         return false;
+        case LTIMES:     SEND_STRING("\\times");           return false;
+        case LSINCE:     SEND_STRING("\\because");         return false;
+        case LALPHA:     SEND_STRING("\\alpha");           return false;
+        case LBETA:      SEND_STRING("\\beta");            return false;
+        case LOMEGA:     SEND_STRING("\\Omega");           return false;
+        case LEPSILON:   SEND_STRING("\\epsilon");         return false;
+        case LENAUGHT:   SEND_STRING("\\epsilon_{0}");     return false;
+        case LPHI:       SEND_STRING("\\phi");             return false;
+        case LPHI_L:     SEND_STRING("\\Phi");             return false;
+        case LNABLA:     SEND_STRING("\\nabla");           return false;
+        case LPI:        SEND_STRING("\\pi");              return false;
+        case LINFTY:     SEND_STRING("\\infty");           return false;
+        case LOMEGA_L:   SEND_STRING("\\omega");           return false;
+        case LTHETA:     SEND_STRING("\\theta");           return false;
+        case LGAMMA:     SEND_STRING("\\gamma");           return false;
+        case LMU:        SEND_STRING("\\mu");              return false;
+        case LMUNAUGHT:  SEND_STRING("\\mu_{0}");          return false;
+        case LRHO:       SEND_STRING("\\rho");             return false;
+        case LSIGMA:     SEND_STRING("\\sigma");           return false;
+        case LODOT:      SEND_STRING("\\odot");            return false;
+        case LOTIMES:    SEND_STRING("\\otimes");          return false;
+        case LSUBSETEQ:  SEND_STRING("\\subseteq");        return false;
+        case LNSUBSETEQ: SEND_STRING("\\nsubseteq");       return false;
+        case LCUP:       SEND_STRING("\\cup");             return false;
+        case LCAP:       SEND_STRING("\\cap");             return false;
+        case LIN:        SEND_STRING("\\in");              return false;
+        case LNOTIN:     SEND_STRING("\\notin");           return false;
+        case LLAMBDA:    SEND_STRING("\\lambda");          return false;
+        case LEXISTS:    SEND_STRING("\\exists");          return false;
+        case LNU:        SEND_STRING("\\nu");              return false;
+        case LIMPLIES:   SEND_STRING("\\Rightarrow");      return false;
+        case LTAU:       SEND_STRING("\\tau");             return false;
+        case LIFF:       SEND_STRING("\\Leftrightarrow");  return false;
+        case LETA:       SEND_STRING("\\eta");             return false;
+        case LAPPROX:    SEND_STRING("\\approx");          return false;
+        case LNEQ:       SEND_STRING("\\neq");             return false;
+        case LGEQ:       SEND_STRING("\\geq");             return false;
+        case LLEQ:       SEND_STRING("\\leq");             return false;
+        case LPM:        SEND_STRING("\\pm");              return false;
+        case LMP:        SEND_STRING("\\mp");              return false;
+        case LDELTA:     SEND_STRING("\\Delta");           return false;
+        case LDELTA_L:   SEND_STRING("\\delta");           return false;
+        case LIM:        SEND_STRING("lim");               return false;
+        case ENAUGHT:    send_unicode_string("ε₀");        return false;
+        case MUNAUGHT:   send_unicode_string("μ₀");        return false;
     }
     return true;
-};
+}
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [UNI] = LAYOUT(
-        UC(0x20d7),        UC(0x27c2),   TO(LATEX),        UC(0x2211),   LIM,
-        UC(0x22c5),        UC(0x221d),   UC(0x221a),   UC(0x03a3), UC(0x2211),   KC_BSLS,
-        UC(0x00d7),        UC(0x03b1),   UC(0x03a9),   UC(0x03b5), UC(0x03d5),   UC(0x2207),
-        UC(0x03c0),        UC(0x03c9), UC(0x03b8), UC(0x03bc), UC(0x03c1),   UC(0x2299),
-        MO(UNI_SHIFT),   UC(0x03bb),   UC(0x03bc),   UC(0x03c4), UC(0x03b7),MO(UNI_SHIFT),
-                      UC(0x2248),   UC(0x2265),   UC(0x00b1), UC(0x0394)
+        UC(0x20D7), UC(0x2225), TO(LATEX),              UC(0x222B), LIM,
+        UC(0x22C5), UC(0x221D), UC(0x03C0), UC(0x03A3), UC(0x222B), KC_BSLS,
+        UC(0x00D7), UC(0x03B1), UC(0x03A9), UC(0x03B5), UC(0x03A6), UC(0x2207),
+        UC(0x2286), UC(0x222A), UC(0x03B8), UC(0x03BC), UC(0x03C1), UC(0x2299),
+        MO(UNI_SHIFT), UC(0x2208), UC(0x03BB), UC(0x03BD), UC(0x03C4), MO(UNI_SHIFT),
+                    UC(0x2248), UC(0x2265), UC(0x00B1), UC(0x0394)
     ),
     [UNI_SHIFT] = LAYOUT(
-        UC(0x2192),  UC(0x2225),   _______,            UC(0x220f),   _______,
-        UC(0x2234),   _______,   _______,   UC(0x03a0), UC(0x220f),   UC(0x2202),
-        UC(0x2235),   UC(0x03b2),   UC(0x03a9),  ENAUGHT, UC(0x03a6),   _______,
-        UC(0x221e),   _______, UC(0x03b3), MUNAUGHT, UC(0x03c3),   UC(0x2297),
-        _______,   _______,   _______,   _______, _______,   _______,
-                 UC(0x2260),   UC(0x2264),   UC(0x2213), UC(0x03b4)
+        UC(0x2205), UC(0x27C2), _______,                UC(0x222E), _______,
+        UC(0x2234), UC(0x221A), UC(0x221E), UC(0x03A0), UC(0x222E), UC(0x2202),
+        UC(0x2235), UC(0x03B2), UC(0x03C9), ENAUGHT,    UC(0x03D5), UC(0x03B7),
+        UC(0x2288), UC(0x2229), UC(0x03B3), MUNAUGHT,   UC(0x03C3), UC(0x2297),
+        _______,    UC(0x2209), UC(0x2203), UC(0x21D2), UC(0x21D4), _______,
+                    UC(0x2260), UC(0x2264), UC(0x2213), UC(0x03B4)
     ),
     [LATEX] = LAYOUT(
-        LVEC,   LPERP,   TO(UNI),         LDINT,   LLIM,
-        LDOT,   LPROPTO,   LRADICAL,   LSUM, LINT,   LFRAC,
-        LTIMES,   LALPHA,   LOMEGA,   LEPSILON, LPHI,   LNABLA,
-        LPI,   LOMEGA_L, LTHETA, LMU, LRHO,   LODOT,
-        MO(LATEX_SHIFT),   LLAMBDA,   LNU,   LTAU, LETA,MO(LATEX_SHIFT),
-                 LAPPROX,   LGEQ,   LPM, LDELTA
+        LVEC,       LPARA,      TO(UNI),                LDINT,      LLIM,
+        LDOT,       LPROPTO,    LPI,        LSUM,       LINT,       LFRAC,
+        LTIMES,     LALPHA,     LOMEGA,     LEPSILON,   LPHI_L,     LNABLA,
+        LSUBSETEQ,  LCUP,       LTHETA,     LMU,        LRHO,       LODOT,
+        MO(LATEX_SHIFT), LIN,   LLAMBDA,    LNU,        LTAU,       MO(LATEX_SHIFT),
+                    LAPPROX,    LGEQ,       LPM,        LDELTA
     ),
     [LATEX_SHIFT] = LAYOUT(
-        LARROW,  LPARA,   _______,            LDOINT,   _______,
-        LTHEREFORE,   _______,   _______,   LPRODUCT, LOINT,   LPARTIAL,
-        LSINCE,   LBETA,   LOMEGA,   LENAUGHT, LPHI_L,   _______,
-        LINFTY,   _______, LGAMMA, LMUNAUGHT, LSIGMA,   LOTIMES,
-        _______,   _______,   _______,   _______, _______,   _______,
-                 LNEQ,   LLEQ,   LMP, LDELTA_L
+        LEMPTYSET,  LPERP,      _______,                LDOINT,     _______,
+        LTHEREFORE, LRADICAL,   LINFTY,     LPRODUCT,   LOINT,      LPARTIAL,
+        LSINCE,     LBETA,      LOMEGA_L,   LENAUGHT,   LPHI,       LETA,
+        LNSUBSETEQ, LCAP,       LGAMMA,     LMUNAUGHT,  LSIGMA,     LOTIMES,
+        _______,    LNOTIN,     LEXISTS,    LIMPLIES,   LIFF,       _______,
+                    LNEQ,       LLEQ,       LMP,        LDELTA_L
     )
 };
