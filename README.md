@@ -2,7 +2,6 @@
 
 A 33-key mechanical keyboard for writing physics and math.
 
-<img src="images/layout.png" width="75%" alt="Layout">
 <img src="images/8-14-img1.png" width="100%" alt="Layout">
 <img src="images/8-17-img3.png" width="75%" alt="Layout">
 <img src="images/8-18-img1.png" width="75%" alt="Layout">
